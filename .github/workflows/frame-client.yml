@@ -17,7 +17,7 @@ jobs:
       - name: Install Frame SDK extras
         run: |
           apt-get update && apt-get install -y curl nodejs npm ninja-build
-          curl -L -o ktx.deb https://github.com
+          curl -L -o ktx.deb https://github.com/KhronosGroup/KTX-Software/releases/download/v4.4.2/KTX-Software-4.4.2-Linux-arm64.deb
           dpkg -i ktx.deb
           npm install -g @gltf-transform/cli@4.1.1
 

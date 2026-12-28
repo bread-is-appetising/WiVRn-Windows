@@ -4,39 +4,40 @@ on:
   workflow_dispatch:
 
 jobs:
-    build-frame-client:
+  build-frame-client:
     runs-on: ubuntu-24.04-arm
     container:
       image: registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk/arm64:4.0.20260805.254769
     steps:
-        S- name: Checkout exact Windows release commit
+      - name: Checkout exact Windows release commit
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-        - name: Switch to release commit
+      - name: Switch to release commit
         run: git checkout bee62ed6
-        - name: Install Frame SDK extras
+
+      - name: Install Frame SDK extras
         run: |
           apt-get update && apt-get install -y curl nodejs npm ninja-build gh
           GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release download v4.4.2 --repo KhronosGroup/KTX-Software --pattern "*Linux-arm64.deb" -O ktx.deb
           dpkg -i ktx.deb
           npm install -g @gltf-transform/cli@4.1.1
 
-        - name: Configure CMake
+      - name: Configure CMake
         run: |
           cmake -B "$GITHUB_WORKSPACE/build" \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX=/usr \
             --preset frame
 
-        - name: Build
+      - name: Build
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           cd "$GITHUB_WORKSPACE/build"
           DESTDIR="$GITHUB_WORKSPACE/install" ninja install
 
-        - name: Upload Frame Client ZIP
+      - name: Upload Frame Client ZIP
         uses: actions/upload-artifact@v4
         with:
           name: wivrn-frame-client

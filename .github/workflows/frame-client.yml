@@ -29,9 +29,12 @@ jobs:
       - name: Configure CMake
         run: |
           cmake -B "$GITHUB_WORKSPACE/build" \
+            -GNinja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX=/usr \
-            --preset frame
+            -DWIVRN_BUILD_SERVER=OFF \
+            -DWIVRN_BUILD_CLIENT=ON \
+            -DWIVRN_USE_SYSTEM_OPENXR=OFF
 
       - name: Build
         run: |

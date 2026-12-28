@@ -14,11 +14,10 @@ jobs:
         with:
           fetch-depth: 0
 
-        - name: Switch to release commit
+      - name: Switch to release commit
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git checkout bee62ed6
-
 
       - name: Install Frame SDK extras
         run: |

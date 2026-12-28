@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-frame-client:
+    build-frame-client:
     runs-on: ubuntu-24.04-arm
     container:
          image: registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk/arm64:4.0.20260805.254769

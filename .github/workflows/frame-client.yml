@@ -9,12 +9,13 @@ jobs:
     container:
          image: registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk/arm64:4.0.20260805.254769
     steps:
-      - name: Checkout exact Windows release commit
+        S- name: Checkout exact Windows release commit
         uses: actions/checkout@v4
         with:
-          ref: bee62ed6
           fetch-depth: 0
 
+      - name: Switch to release commit
+        run: git checkout bee62ed6
       - name: Install Frame SDK extras
         run: |
           apt-get update && apt-get install -y curl nodejs npm ninja-build gh
